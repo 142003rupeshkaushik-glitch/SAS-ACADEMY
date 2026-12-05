@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #f5ebdd;
+  --color-ivory-soft: #faf4eb;
+  --color-coral: #f2765e;
+  --color-blue: #315b8c;
+  --color-brown: #413333;
+  /* Darkest tint of Deep Brown — text on coral buttons (6.3:1 contrast). */
+  --color-ink: #1f1717;
+
+  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(65 51 51 / 0.06), 0 12px 32px -12px rgb(65 51 51 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(65 51 51 / 0.06), 0 24px 48px -16px rgb(49 91 140 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-brown antialiased;
+    font-size: 17px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal text-blue;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-ivory);
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: var(--color-ink);
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+}
+@utility section-y {
+  @apply py-20 md:py-28;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.18em] uppercase;
+  &::before {
+    content: '';
+    @apply inline-block h-2 w-2 shrink-0 rounded-full bg-coral;
+  }
+}
+@utility h-section {
+  @apply text-[2.35rem] sm:text-5xl lg:text-[3.35rem];
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[15.5px] font-semibold whitespace-nowrap transition-all duration-300;
+  transition-timing-function: var(--ease-out-soft);
+}
+@utility btn-primary {
+  @apply btn bg-coral text-ink shadow-[0_10px_24px_-10px_rgb(242_118_94/0.9)] hover:-translate-y-0.5 hover:bg-[#f4866f] hover:shadow-[0_16px_30px_-12px_rgb(242_118_94/0.95)] active:translate-y-0;
+}
+@utility btn-outline {
+  @apply btn border-[1.5px] border-blue/30 text-blue hover:border-blue hover:bg-blue hover:text-ivory;
+}
+@utility btn-outline-light {
+  @apply btn border-[1.5px] border-ivory/35 text-ivory hover:border-ivory hover:bg-ivory hover:text-brown;
+}
+@utility card {
+  @apply rounded-[22px] bg-ivory-soft shadow-soft;
+}
+@utility img-cover {
+  @apply h-full w-full object-cover;
+}
+@utility skip-link {
+  @apply fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-blue px-5 py-3 font-semibold text-ivory transition-transform focus:translate-y-0;
+}
+/* Shorthand-notebook rule lines used as a subtle brand texture */
+@utility ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgb(49 91 140 / 0.07) 31px,
+    rgb(49 91 140 / 0.07) 32px
+  );
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
